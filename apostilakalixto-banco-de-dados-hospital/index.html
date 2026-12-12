@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><script>(function(){try{var t=localStorage.getItem('kx-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Sora:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"><style>/* =====================================================================
+   KALIXTO DESIGN SYSTEM — tokens espelhados do arquivo Figma
+   "Kalixto — Design System" (coleções Primitives, Theme, Spacing & Radius;
+   estilos de texto, efeitos Glass/Glow/Elevation e gradientes).
+   Tema padrão: Dark. Light via prefers-color-scheme ou data-theme.
+   ===================================================================== */
+:root{
+  /* Primitives */
+  --black-950:#050505; --gray-900:#1B1B1B; --gray-800:#2D2D2D; --gray-500:#6E6E80; --gray-300:#B3B3C2; --gray-100:#F5F7FA; --white:#FFFFFF;
+  --ink-900:#120B24; --ink-600:#4A4560;
+  --purple-700:#5A12D6; --purple-500:#7B2EFF; --purple-300:#B899FF; --purple-100:#EADFFF;
+  --pink-700:#D6127F; --pink-500:#FF2DAA; --pink-100:#FFD5F1;
+  --cyan-700:#0089A8; --cyan-500:#00D9FF; --cyan-100:#D8F7FF;
+  --gold-700:#B7791F; --gold-500:#FFC53D;
+  --green-700:#0E9F6E; --green-500:#22E3A0;
+  --amber-700:#B86E00; --amber-500:#FFB020;
+  --red-700:#D92D4A; --red-500:#FF4D6A;
+  /* Auditoria 30/09/2026 — tons 800 para o modo Light e cinzas do text/muted */
+  --gray-400:#9494A3; --gray-600:#636374;
+  --pink-800:#C11072; --cyan-800:#006E87; --gold-800:#895B17; --green-800:#0A724F; --amber-800:#925700; --red-800:#C0233D;
+
+  /* Theme · Dark (padrão) */
+  --bg-base:var(--black-950); --bg-surface:var(--gray-900); --bg-elevated:var(--gray-800);
+  --text-primary:var(--white); --text-secondary:var(--gray-300); --text-muted:var(--gray-400);
+  --brand-primary:var(--purple-500); --brand-secondary:var(--pink-500); --brand-tertiary:var(--cyan-500);
+  --accent-gold:var(--gold-500); --support-lilac:var(--purple-300);
+  --fb-success:var(--green-500); --fb-warning:var(--amber-500); --fb-error:var(--red-500); --fb-info:var(--cyan-500);
+  --glass-fill:rgba(255,255,255,.06); --glass-stroke:rgba(255,255,255,.14); --glass-tint:rgba(123,46,255,.10);
+  --glass-shadow:0 24px 64px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12);
+  --glass-shadow-s:0 12px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.10);
+  --on-accent:var(--black-950); --on-brand:var(--white);
+  --code-bg:rgba(0,0,0,.35);
+  --aura-1:rgba(123,46,255,.34); --aura-2:rgba(255,45,170,.16); --aura-3:rgba(0,217,255,.10);
+
+  /* Gradientes (Paint styles) */
+  --g-neon:linear-gradient(90deg,#7B2EFF 0%,#FF2DAA 100%);
+  --g-tech:linear-gradient(90deg,#00D9FF 0%,#7B2EFF 100%);
+  --g-ia:linear-gradient(90deg,#00D9FF 0%,#B899FF 50%,#FF2DAA 100%);
+  --g-gamer:linear-gradient(90deg,#FF2DAA 0%,#7B2EFF 50%,#00D9FF 100%);
+  --g-ancestral:linear-gradient(90deg,#FFC53D 0%,#FF2DAA 50%,#7B2EFF 100%);
+
+  /* Glow (Effect styles) */
+  --glow-purple:0 0 40px rgba(123,46,255,.55); --glow-pink:0 0 40px rgba(255,45,170,.50); --glow-cyan:0 0 40px rgba(0,217,255,.50);
+
+  /* Spacing & Radius */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px; --s16:64px; --s24:96px;
+  --r-sm:8px; --r-md:16px; --r-alert:20px; --r-lg:24px; --r-card:28px; --r-xl:32px; --r-pill:999px;
+  --blur-sm:12px; --blur-md:24px;
+
+  /* Tipografia (Text styles) */
+  --f-display:"Unbounded","Sora",system-ui,sans-serif;
+  --f-heading:"Sora","Inter",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-code:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+/* Theme · Light */
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg-base:var(--gray-100); --bg-surface:var(--white); --bg-elevated:var(--purple-100);
+    --text-primary:var(--ink-900); --text-secondary:var(--ink-600); --text-muted:var(--gray-600);
+    --brand-secondary:var(--pink-800); --brand-tertiary:var(--cyan-800);
+    --accent-gold:var(--gold-800); --support-lilac:var(--purple-700);
+    --fb-success:var(--green-800); --fb-warning:var(--amber-800); --fb-error:var(--red-800); --fb-info:var(--cyan-800);
+    --glass-fill:rgba(255,255,255,.55); --glass-stroke:rgba(255,255,255,.85); --glass-tint:rgba(184,153,255,.18);
+    --glass-shadow:0 24px 64px rgba(90,18,214,.10), inset 0 1px 0 rgba(255,255,255,.7);
+    --glass-shadow-s:0 12px 32px rgba(90,18,214,.08), inset 0 1px 0 rgba(255,255,255,.7);
+    --on-accent:var(--white);
+    --code-bg:rgba(255,255,255,.7);
+    --aura-1:rgba(234,223,255,.9); --aura-2:rgba(255,213,241,.8); --aura-3:rgba(216,247,255,.8);
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg-base:var(--gray-100); --bg-surface:var(--white); --bg-elevated:var(--purple-100);
+  --text-primary:var(--ink-900); --text-secondary:var(--ink-600); --text-muted:var(--gray-600);
+  --brand-secondary:var(--pink-800); --brand-tertiary:var(--cyan-800);
+  --accent-gold:var(--gold-800); --support-lilac:var(--purple-700);
+  --fb-success:var(--green-800); --fb-warning:var(--amber-800); --fb-error:var(--red-800); --fb-info:var(--cyan-800);
+  --glass-fill:rgba(255,255,255,.55); --glass-stroke:rgba(255,255,255,.85); --glass-tint:rgba(184,153,255,.18);
+  --glass-shadow:0 24px 64px rgba(90,18,214,.10), inset 0 1px 0 rgba(255,255,255,.7);
+  --glass-shadow-s:0 12px 32px rgba(90,18,214,.08), inset 0 1px 0 rgba(255,255,255,.7);
+  --on-accent:var(--white);
+  --code-bg:rgba(255,255,255,.7);
+  --aura-1:rgba(234,223,255,.9); --aura-2:rgba(255,213,241,.8); --aura-3:rgba(216,247,255,.8);
+  color-scheme:light;
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg-base);color:var(--text-primary);font:400 16px/24px var(--f-body);
+  background-image:
+    radial-gradient(900px 620px at 92% -8%,var(--aura-1),transparent 62%),
+    radial-gradient(760px 520px at -12% 38%,var(--aura-2),transparent 60%),
+    radial-gradient(700px 500px at 80% 110%,var(--aura-3),transparent 60%);
+  background-attachment:fixed}
+a{color:var(--brand-tertiary)}
+:focus-visible{outline:2px solid var(--brand-tertiary);outline-offset:3px}
+strong{font-weight:600;color:var(--text-primary)}
+
+/* ---------- Tipografia (Text styles do Figma, escalados para web) ---------- */
+.t-display{font:700 clamp(40px,7vw,72px)/1.1 var(--f-display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.t-h1{font:600 clamp(30px,4.6vw,48px)/1.16 var(--f-display);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.t-h2{font:600 clamp(26px,3.6vw,36px)/1.22 var(--f-display);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.t-h3{font:600 clamp(22px,2.8vw,28px)/1.28 var(--f-heading);margin:0;text-wrap:balance}
+.t-sub-l{font:600 22px/30px var(--f-heading);margin:0}
+.t-sub-m{font:600 18px/26px var(--f-heading);margin:0}
+.t-overline{font:600 13px/16px var(--f-heading);letter-spacing:.14em;text-transform:uppercase}
+.t-body-l{font:400 18px/28px var(--f-body)}
+.t-body-s{font:400 14px/20px var(--f-body)}
+.t-caption{font:500 12px/16px var(--f-body);letter-spacing:.02em}
+.t-code{font:400 13px/20px var(--f-code)}
+.grad-text{background:var(--g-neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- Cabeçalho de seção (padrão das páginas do DS) ---------- */
+.kx-eyebrow{display:flex;align-items:center;gap:var(--s2);color:var(--text-muted)}
+.kx-eyebrow .num{font:600 11px/1 var(--f-heading);color:#fff;background:var(--g-neon);border-radius:var(--r-pill);padding:4px 8px;letter-spacing:.04em}
+.kx-rule{width:72px;height:2px;border-radius:2px;background:var(--g-ia);border:0;margin:0}
+
+/* ---------- Glass (Effect Glass/Dark · M | S) ---------- */
+.glass{background:var(--glass-fill);border:1px solid var(--glass-stroke);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(var(--blur-md));backdrop-filter:blur(var(--blur-md))}
+.glass-s{background:var(--glass-fill);border:1px solid var(--glass-stroke);box-shadow:var(--glass-shadow-s);
+  -webkit-backdrop-filter:blur(var(--blur-sm));backdrop-filter:blur(var(--blur-sm))}
+
+/* ---------- Button (Primary · Secondary · Glass · Ghost) ---------- */
+.btn{display:inline-flex;align-items:center;gap:var(--s3);font:600 17px/21px var(--f-heading);text-decoration:none;cursor:pointer;
+  border-radius:var(--r-pill);padding:16px 30px;border:0;color:#fff;transition:box-shadow .2s,transform .2s,filter .2s}
+.btn .arrow{transition:transform .2s}
+.btn:hover .arrow{transform:translateX(3px)}
+.btn--primary{background:var(--g-neon)}
+.btn--primary:hover{box-shadow:var(--glow-pink)}
+.btn--secondary{background:var(--brand-primary)}
+.btn--secondary:hover{box-shadow:var(--glow-purple)}
+.btn--glass{background:var(--glass-fill);border:1px solid var(--glass-stroke);color:var(--text-primary);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn--glass .arrow{color:var(--brand-tertiary)}
+.btn--ghost{background:transparent;border:1.5px solid var(--brand-tertiary);color:var(--brand-tertiary)}
+.btn--ghost:hover{box-shadow:var(--glow-cyan)}
+.btn--sm{font-size:15px;padding:12px 22px}
+
+/* ---------- Badge (Tech · Dança · IA · Gamer · Evento · Aula) ---------- */
+.badge{--c:var(--brand-tertiary);display:inline-flex;align-items:center;gap:var(--s2);padding:8px 16px 8px 14px;border-radius:var(--r-pill);
+  background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c);
+  font:600 13px/16px var(--f-heading);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.badge i{font:500 13px/16px var(--f-code);font-style:normal}
+.badge--tech{--c:var(--brand-tertiary)} .badge--danca{--c:var(--brand-secondary)} .badge--ia{--c:var(--support-lilac)}
+.badge--gamer{--c:var(--brand-primary)} .badge--evento{--c:var(--accent-gold)} .badge--aula{--c:var(--fb-success)}
+
+/* ---------- Alert (Success · Warning · Error · Info) ---------- */
+.alert{--c:var(--fb-info);display:flex;gap:var(--s4);align-items:flex-start;padding:20px 24px;border-radius:var(--r-alert);
+  background:var(--glass-fill);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.alert .ico{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c);color:var(--on-accent);display:grid;place-items:center;font:500 15px/1 var(--f-code)}
+.alert .ttl{font:600 17px/24px var(--f-heading);margin:0 0 2px;color:var(--text-primary)}
+.alert p{margin:0;font:400 15px/22px var(--f-body);color:var(--text-secondary)}
+.alert--success{--c:var(--fb-success)} .alert--warning{--c:var(--fb-warning)} .alert--error{--c:var(--fb-error)} .alert--info{--c:var(--fb-info)}
+
+/* ---------- Destaque / Callout ---------- */
+.callout{display:flex;gap:var(--s6);border-radius:var(--r-lg);overflow:hidden}
+.callout::before{content:"";flex:none;width:4px;background:var(--g-neon)}
+.callout .in{padding:24px 32px 24px 0}
+.callout .t-overline{color:var(--brand-secondary);font-size:12px}
+.callout .q{font:600 clamp(17px,2vw,21px)/1.45 var(--f-heading);margin:8px 0 0;color:var(--text-primary)}
+
+/* ---------- Stat ---------- */
+.stat{padding:var(--s8);border-radius:var(--r-card);display:grid;gap:10px;min-width:0}
+.stat .t-overline{color:var(--text-muted);font-size:12px}
+.stat .num{font:700 clamp(40px,6vw,56px)/1 var(--f-display);background:var(--g-neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .delta{font:500 13px/16px var(--f-code);color:var(--fb-success)}
+
+/* ---------- Chamada / CTA ---------- */
+.cta{border-radius:var(--r-xl);padding:36px 44px;display:flex;align-items:center;justify-content:space-between;gap:var(--s8);flex-wrap:wrap;
+  background:linear-gradient(100deg,rgba(123,46,255,.28),rgba(255,45,170,.16) 55%,rgba(255,197,61,.10)),var(--bg-surface);
+  border:1px solid var(--glass-stroke);box-shadow:var(--glass-shadow)}
+.cta h2{font:600 clamp(22px,3vw,28px)/1.25 var(--f-display);margin:0 0 6px;text-wrap:balance}
+.cta p{margin:0;color:var(--text-secondary)}
+
+/* ---------- Código ---------- */
+pre{font:400 13px/20px var(--f-code);background:var(--code-bg);border:1px solid var(--glass-stroke);border-radius:var(--r-md);padding:var(--s4) 20px;overflow-x:auto;margin:0;color:var(--text-primary)}
+code{font-family:var(--f-code);font-size:.9em;color:var(--brand-tertiary);background:color-mix(in srgb,var(--brand-tertiary) 12%,transparent);padding:1px 6px;border-radius:6px}
+pre code{background:none;color:inherit;padding:0;font-size:inherit}
+.tk-k{color:var(--brand-secondary)} .tk-s{color:var(--fb-success)} .tk-c{color:var(--text-muted)} .tk-n{color:var(--accent-gold)}
+
+/* ---------- Logo oficial ---------- */
+.kx-logo{border-radius:50%;flex:none;display:block;box-shadow:var(--glow-purple)}
+</style><style>
+:root:not(#kx){--fundo-base:var(--bg-base);--fundo-nevoa:var(--bg-surface);--neon-ciano:var(--brand-tertiary);--neon-magenta:var(--brand-secondary);--neon-violeta:var(--brand-primary);--neon-azul:var(--brand-tertiary);--vidro:var(--glass-fill);--vidro-alto:color-mix(in srgb,var(--text-primary) 10%,transparent);--vidro-borda:var(--glass-stroke);--texto:var(--text-primary);--texto-suave:var(--text-secondary);--fonte-display:var(--f-display);--fonte-texto:var(--f-body);--fonte-codigo:var(--f-code)}
+
+/* === Kalixto skin: fontes e superfícies do DS === */
+body{font-family:var(--f-body)!important;background:var(--bg-base)!important;color:var(--text-primary);
+  background-image:radial-gradient(900px 620px at 92% -8%,var(--aura-1),transparent 62%),radial-gradient(760px 520px at -12% 38%,var(--aura-2),transparent 60%)!important;background-attachment:fixed!important}
+h1{font-family:var(--f-display)!important;font-weight:700!important;letter-spacing:-.02em}
+h2{font-family:var(--f-display)!important;font-weight:600!important;letter-spacing:-.01em}
+h3,h4,h5,th,.eyebrow,.kicker,.tag{font-family:var(--f-heading)!important}
+code,pre,kbd,samp,.mono,[class*="term"],[class*="code"]{font-family:var(--f-code)!important}
+em{color:var(--brand-secondary)}
+.kx-bar{max-width:1100px;margin:0 auto;padding:20px 16px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:5}
+.kx-bar b{font:600 14px/18px var(--f-heading);color:var(--text-primary)}
+.kx-bar small{display:block;font:500 12px/16px var(--f-body);color:var(--text-muted)}
+.kx-bar a{margin-left:auto;font:600 14px/20px var(--f-heading);color:var(--brand-tertiary);text-decoration:none}
+.kx-sig{max-width:1100px;margin:48px auto 96px;padding:0 16px}
+.kx-sig div{display:flex;align-items:center;gap:12px;padding:20px 24px;border-radius:28px;background:var(--glass-fill);border:1px solid var(--glass-stroke)}
+.kx-sig b{font:600 15px/20px var(--f-heading);color:var(--text-primary);display:block}
+.kx-sig small{font:500 12px/16px var(--f-body);color:var(--text-muted)}
+
+.flutuante{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Apostila de Banco de Dados com o HospitalDB: login, usuário, GRANT, REVOKE, DENY, normalização até a 3FN, transações, ACID e índices no SQL Server.">
+<title>Banco de Dados · Hospital Vida Nova · dev-Kalixto</title>
+<style>
+/* ====== Apostila Banco de Dados · Hospital Vida Nova (usa os tokens do Kalixto DS) ====== */
+body{margin:0}
+.topnav{position:sticky;top:12px;z-index:20;max-width:1100px;margin:20px auto 0;display:flex;gap:6px;flex-wrap:wrap;
+  padding:8px;border-radius:var(--r-pill);width:calc(100% - 32px)}
+.topnav a{font:600 13px/18px var(--f-heading);color:var(--text-secondary);text-decoration:none;padding:8px 14px;border-radius:var(--r-pill)}
+.topnav a:hover{color:var(--text-primary);background:color-mix(in srgb,var(--brand-primary) 22%,transparent)}
+.wrap{max-width:900px;margin:0 auto;padding:32px 16px 0;display:grid;gap:var(--s8)}
+.hero{border-radius:var(--r-xl);padding:clamp(28px,5vw,48px);display:grid;gap:var(--s4)}
+.hero p{margin:0;color:var(--text-secondary)}
+.hero-badges,.pills{display:flex;gap:var(--s2);flex-wrap:wrap}
+.pill{font:500 13px/18px var(--f-code);color:var(--text-secondary);border:1px solid var(--glass-stroke);border-radius:var(--r-pill);padding:6px 12px}
+.cap{border-radius:var(--r-card);padding:clamp(22px,4vw,40px);scroll-margin-top:90px;display:grid;gap:var(--s4)}
+.cap h2{font:600 clamp(24px,3.4vw,32px)/1.2 var(--f-display);margin:0;text-wrap:balance}
+.cap h3{font:600 20px/28px var(--f-heading);margin:var(--s4) 0 0;color:var(--text-primary)}
+.cap p,.cap li{color:var(--text-secondary);margin:0;font-size:16px;line-height:26px}
+.cap ul,.cap ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.cap em{font-style:normal}
+.obs{font-size:14px!important;color:var(--text-muted)!important}
+kbd{font:500 13px/1 var(--f-code);border:1px solid var(--glass-stroke);border-bottom-width:2px;border-radius:6px;padding:2px 6px;color:var(--text-primary)}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s4)}
+.passos{display:grid;gap:var(--s3)}
+.mini,.passo{border-radius:var(--r-md);padding:18px 20px;display:grid;gap:6px}
+.cap .cor-ciano,.cor-ciano{color:var(--brand-tertiary)} .cap .cor-rosa,.cor-rosa{color:var(--brand-secondary)} .cap .cor-ouro,.cor-ouro{color:var(--accent-gold)} .cap .cor-verde,.cor-verde{color:var(--fb-success)}
+.callout .in{padding:20px 24px 20px 0}
+.tabela{overflow-x:auto;border-radius:var(--r-md);border:1px solid var(--glass-stroke)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--glass-stroke);vertical-align:top;color:var(--text-secondary)}
+th{font:600 13px/18px var(--f-heading);color:var(--text-primary);background:color-mix(in srgb,var(--brand-primary) 18%,transparent);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+table.pequena{font-size:13px} table.pequena td{white-space:nowrap}
+.codebox{border:1px solid var(--glass-stroke);border-radius:var(--r-md);overflow:hidden;background:var(--code-bg)}
+.codebox-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 8px 16px;border-bottom:1px solid var(--glass-stroke);
+  font:500 12px/16px var(--f-code);color:var(--text-muted)}
+.codebox pre{border:0;border-radius:0;background:transparent;font-size:13.5px;line-height:21px}
+.copiar{font:600 12px/16px var(--f-heading);color:var(--brand-tertiary);background:transparent;border:1px solid color-mix(in srgb,var(--brand-tertiary) 45%,transparent);
+  border-radius:var(--r-pill);padding:5px 12px;cursor:pointer}
+.copiar:hover{box-shadow:var(--glow-cyan)}
+.lista-ex li{padding-left:4px}
+.gab{border-radius:var(--r-md);padding:0}
+.gab summary{cursor:pointer;padding:14px 20px;font:600 15px/20px var(--f-heading);color:var(--text-primary);list-style:none}
+.gab summary::-webkit-details-marker{display:none}
+.gab summary::before{content:"+";display:inline-block;width:20px;color:var(--brand-secondary)}
+.gab[open] summary::before{content:"−"}
+.gab > *:not(summary){margin:0 20px 16px}
+@media (max-width:600px){.topnav{border-radius:var(--r-lg);top:8px}.topnav a{padding:6px 10px;font-size:12px}}
+@media print{.topnav,.copiar{display:none}.cap,.hero{break-inside:avoid-page}}
+
+</style>
+</head>
+<body><div class="kx-bar"><img class="kx-logo" src="data:image/webp;base64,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" width="40" height="40" alt="Logo Kalixto"><div><b>Dev-Kalixto</b><small>Kalixto by Wallace Toledo</small></div><a href="../">← Todos os materiais</a></div>
+<nav class="topnav glass-s" aria-label="Capítulos">
+  <a href="#inicio">Início</a>
+  <a href="#acesso">Login e usuário</a>
+  <a href="#permissoes">Permissões</a>
+  <a href="#normalizacao">Normalização</a>
+  <a href="#transacoes">Transações</a>
+  <a href="#indices">Índices</a>
+  <a href="#exercicios">Exercícios</a>
+  <a href="#gabarito">Gabarito</a>
+</nav>
+
+<main class="wrap">
+
+<header class="hero glass" id="inicio">
+  <div class="hero-badges"><span class="badge badge--tech"><i>&lt;/&gt;</i>SQL Server</span><span class="badge badge--aula"><i>●</i>Banco de Dados II</span></div>
+  <h1 class="t-h1">Banco de Dados com o <span class="grad-text">Hospital Vida Nova</span></h1>
+  <p class="t-body-l">Controle de acesso, normalização, transações e índices explicados do zero, usando o banco <code>HospitalDB</code> da AV2. Cada assunto tem explicação, exemplo para rodar no SSMS e, no final, exercícios com gabarito separado.</p>
+  <div class="pills"><span class="pill">nível: 2º período</span><span class="pill">linguagem: T-SQL</span><span class="pill">ferramenta: SSMS</span></div>
+</header>
+
+<section class="cap glass" id="preparar">
+  <div class="kx-eyebrow"><span class="num">00</span><span class="t-overline">antes de começar</span></div>
+  <h2>Preparando o banco</h2>
+  <p>Abra o arquivo <code>HOSPITALDB_AV2.sql</code> no SSMS e aperte <kbd>F5</kbd>. Ele apaga o <code>HospitalDB</code> se já existir, cria tudo de novo e coloca dados de exemplo. No final aparece uma tabela com a quantidade de registros de cada tabela.</p>
+  <p>O que vem pronto e vamos usar:</p>
+  <ul>
+    <li><strong>Paciente, Medico, Consulta e Prontuario</strong>: as tabelas do modelo.</li>
+    <li><strong>ConsultaLegado</strong>: a planilha antiga do hospital, toda numa tabela só. Usamos ela na normalização.</li>
+    <li><strong>Médico 8</strong> está ativo e <strong>médico 9</strong> está inativo. Servem para testar a transação.</li>
+    <li><strong>50 mil pacientes e 200 mil consultas</strong> gerados de propósito, para a diferença dos índices aparecer de verdade.</li>
+    <li>A role <code>rl_enfermagem</code> e o usuário <code>estagiario</code>, criado sem login, para os testes de permissão.</li>
+  </ul>
+  <div class="alert alert--info"><span class="ico">i</span><div><p class="ttl">Pode rodar quantas vezes quiser</p><p>Se você bagunçar alguma coisa, é só rodar o script de novo. O banco volta ao estado inicial.</p></div></div>
+</section>
+
+<section class="cap glass" id="acesso">
+  <div class="kx-eyebrow"><span class="num">01</span><span class="t-overline">controle de acesso</span></div>
+  <h2>Login e usuário não são a mesma coisa</h2>
+  <p>Pense no hospital como um prédio. Para entrar no prédio você precisa de um crachá na portaria. Lá dentro, cada sala tem sua própria lista de quem pode entrar e o que pode mexer.</p>
+  <div class="duas">
+    <div class="mini glass-s"><p class="t-overline cor-ciano">Login</p><p>É o crachá da portaria. Fica no <strong>servidor</strong> e responde à pergunta <em>quem é você?</em> Isso se chama <strong>autenticação</strong>.</p></div>
+    <div class="mini glass-s"><p class="t-overline cor-rosa">Usuário</p><p>É o nome na lista de uma sala. Fica dentro de <strong>um banco</strong> e é nele que as permissões são dadas. Responde à pergunta <em>o que você pode fazer?</em> Isso se chama <strong>autorização</strong>.</p></div>
+  </div>
+  <p>Um login pode ter um usuário em cada banco. Se a pessoa tem login mas não tem usuário no <code>HospitalDB</code>, ela entra no servidor mas não consegue usar esse banco.</p>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-c">-- 1. O login é criado no servidor (por isso usamos o master)</span>
+<span class="tk-k">USE</span> master;
+<span class="tk-k">GO</span>
+<span class="tk-k">CREATE</span> <span class="tk-k">LOGIN</span> recepcionista <span class="tk-k">WITH</span> <span class="tk-k">PASSWORD</span> = <span class="tk-s">&#x27;Recep@123&#x27;</span>;
+<span class="tk-k">GO</span>
+
+<span class="tk-c">-- 2. O usuário é criado dentro do banco e ligado ao login</span>
+<span class="tk-k">USE</span> HospitalDB;
+<span class="tk-k">GO</span>
+<span class="tk-k">CREATE</span> <span class="tk-k">USER</span> recepcionista <span class="tk-k">FOR</span> <span class="tk-k">LOGIN</span> recepcionista;</code></pre></div>
+
+  <h3>Roles: permissão para um grupo</h3>
+  <p>Dar permissão pessoa por pessoa dá trabalho e é fácil esquecer alguém. Por isso existe a <strong>role</strong>, que é um grupo. Você dá as permissões para a role e coloca as pessoas dentro dela. Quem entra no grupo ganha tudo o que o grupo pode.</p>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">CREATE</span> <span class="tk-k">ROLE</span> rl_recepcao;
+<span class="tk-k">GRANT</span> <span class="tk-k">SELECT</span>, <span class="tk-k">INSERT</span> <span class="tk-k">ON</span> dbo.Paciente <span class="tk-k">TO</span> rl_recepcao;
+
+<span class="tk-k">ALTER</span> <span class="tk-k">ROLE</span> rl_recepcao <span class="tk-k">ADD</span> <span class="tk-k">MEMBER</span> recepcionista;</code></pre></div>
+
+  <h3>Como testar sem trocar de conta</h3>
+  <p>O comando <code>EXECUTE AS USER</code> faz o SSMS agir como se fosse outro usuário. O <code>REVERT</code> volta a ser você.</p>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">EXECUTE</span> <span class="tk-k">AS</span> <span class="tk-k">USER</span> = <span class="tk-s">&#x27;recepcionista&#x27;</span>;
+    <span class="tk-k">SELECT</span> USER_NAME() <span class="tk-k">AS</span> quemSouEu;          <span class="tk-c">-- mostra recepcionista</span>
+    <span class="tk-k">SELECT</span> <span class="tk-k">TOP</span> <span class="tk-n">5</span> nome, cpf <span class="tk-k">FROM</span> dbo.Paciente; <span class="tk-c">-- funciona, a role tem SELECT</span>
+    <span class="tk-k">SELECT</span> * <span class="tk-k">FROM</span> dbo.Prontuario;             <span class="tk-c">-- erro 229: permissão negada</span>
+<span class="tk-k">REVERT</span>;</code></pre></div>
+</section>
+
+<section class="cap glass" id="permissoes">
+  <div class="kx-eyebrow"><span class="num">02</span><span class="t-overline">controle de acesso</span></div>
+  <h2>GRANT, REVOKE e DENY</h2>
+  <p>São só três comandos, mas a prova sempre cobra a diferença entre eles.</p>
+  <div class="tabela"><table>
+    <thead><tr><th>Comando</th><th>O que faz</th><th>Jeito fácil de lembrar</th></tr></thead>
+    <tbody>
+      <tr><td><code>GRANT</code></td><td>Dá uma permissão.</td><td>Põe um <strong>sim</strong> na lista.</td></tr>
+      <tr><td><code>REVOKE</code></td><td>Apaga um sim ou um não que foi dado antes.</td><td>Passa a <strong>borracha</strong>. Fica em branco.</td></tr>
+      <tr><td><code>DENY</code></td><td>Proíbe de forma explícita.</td><td>Põe um <strong>não</strong> que ganha de qualquer sim.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout glass-s"><div class="in"><p class="t-overline">regra de ouro</p><p class="q">O DENY sempre vence. Não importa quantos GRANT a pessoa receba, direto ou por role: se tiver um DENY, ela não consegue.</p></div></div>
+
+  <h3>O caso do estagiário</h3>
+  <p>O script já deixou tudo montado assim:</p>
+  <ul>
+    <li>A role <code>rl_enfermagem</code> tem <code>DELETE</code> na tabela <code>Prontuario</code>.</li>
+    <li>O <code>estagiario</code> está dentro dessa role.</li>
+    <li>E, além disso, o <code>estagiario</code> ganhou <code>DELETE</code> direto, só para ele.</li>
+  </ul>
+  <p>Ou seja, ele tem a permissão por <strong>dois caminhos</strong>. O administrador roda:</p>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">REVOKE</span> <span class="tk-k">DELETE</span> <span class="tk-k">ON</span> dbo.Prontuario <span class="tk-k">FROM</span> estagiario;</code></pre></div>
+
+  <p>O REVOKE só apagou o caminho direto. O caminho da role continua aberto, então <strong>o estagiário ainda consegue apagar</strong>. Teste você mesmo. O <code>BEGIN TRANSACTION</code> com <code>ROLLBACK</code> no final garante que nada seja apagado de verdade:</p>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">BEGIN</span> <span class="tk-k">TRANSACTION</span>;
+    <span class="tk-k">EXECUTE</span> <span class="tk-k">AS</span> <span class="tk-k">USER</span> = <span class="tk-s">&#x27;estagiario&#x27;</span>;
+        <span class="tk-k">DELETE</span> <span class="tk-k">FROM</span> dbo.Prontuario <span class="tk-k">WHERE</span> idProntuario = <span class="tk-n">5</span>;
+        <span class="tk-k">PRINT</span> <span class="tk-s">&#x27;Linhas apagadas: &#x27;</span> + <span class="tk-k">CAST</span>(<span class="tk-n">@@ROWCOUNT</span> <span class="tk-k">AS</span> <span class="tk-k">VARCHAR</span>(<span class="tk-n">10</span>));
+    <span class="tk-k">REVERT</span>;
+<span class="tk-k">ROLLBACK</span>;   <span class="tk-c">-- desfaz o DELETE do teste</span></code></pre></div>
+
+  <p>Vai aparecer <em>Linhas apagadas: 1</em>. Agora a solução certa:</p>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">DENY</span> <span class="tk-k">DELETE</span> <span class="tk-k">ON</span> dbo.Prontuario <span class="tk-k">TO</span> estagiario;</code></pre></div>
+
+  <p>Rode o teste de novo. Agora dá o erro 229. E repare que só o estagiário foi bloqueado: quem mais estiver na <code>rl_enfermagem</code> continua podendo excluir, porque o DENY foi dado para ele e não para a role.</p>
+  <div class="alert alert--warning"><span class="ico">!</span><div><p class="ttl">Pegadinha comum</p><p>Para tirar um DENY, você usa REVOKE. O REVOKE apaga tanto o sim quanto o não. Exemplo: <code>REVOKE DELETE ON dbo.Prontuario FROM estagiario;</code> faz o estagiário voltar a apagar pela role.</p></div></div>
+  <p>É por isso que, na Questão 1 da AV2, o item que pede para o recepcionista <em>nunca</em> fazer UPDATE nem DELETE, mesmo que ganhe isso depois por outra role, se resolve com DENY:</p>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">DENY</span> <span class="tk-k">UPDATE</span>, <span class="tk-k">DELETE</span> <span class="tk-k">ON</span> dbo.Paciente <span class="tk-k">TO</span> recepcionista;</code></pre></div>
+
+  <p class="obs">Detalhe: o DENY não segura o dono do banco nem o administrador do servidor (db_owner e sysadmin). Para eles as permissões nem são conferidas.</p>
+</section>
+
+<section class="cap glass" id="normalizacao">
+  <div class="kx-eyebrow"><span class="num">03</span><span class="t-overline">modelagem</span></div>
+  <h2>Normalização até a 3FN</h2>
+  <p>Normalizar é <strong>organizar as tabelas para cada informação ficar guardada num lugar só</strong>. Quando a mesma informação aparece repetida em várias linhas, uma hora alguém atualiza uma linha e esquece a outra, e o banco passa a se contradizer.</p>
+  <p>Antes do sistema atual, o hospital usava esta planilha, que está no banco como <code>ConsultaLegado</code>:</p>
+  <div class="tabela"><table class="pequena">
+    <thead><tr><th>idConsulta</th><th>cpfPaciente</th><th>paciente</th><th>telefone</th><th>crmMedico</th><th>medico</th><th>especialidade</th><th>dataConsulta</th></tr></thead>
+    <tbody>
+      <tr><td>101</td><td>111.111.111-11</td><td>Ana Silva</td><td>9999-1111</td><td>CRM100</td><td>Carlos Souza</td><td>Cardiologia</td><td>2026-11-10</td></tr>
+      <tr><td>102</td><td>222.222.222-22</td><td>João Lima</td><td>9888-2222</td><td>CRM100</td><td>Carlos Souza</td><td>Cardiologia</td><td>2026-11-11</td></tr>
+      <tr><td>103</td><td>111.111.111-11</td><td>Ana Silva</td><td>9999-1111</td><td>CRM200</td><td>Maria Santos</td><td>Ortopedia</td><td>2026-11-15</td></tr>
+    </tbody>
+  </table></div>
+  <p>Veja a repetição com uma consulta:</p>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">SELECT</span> cpfPaciente, paciente, <span class="tk-k">COUNT</span>(*) <span class="tk-k">AS</span> vezesQueAparece
+<span class="tk-k">FROM</span> dbo.ConsultaLegado
+<span class="tk-k">GROUP</span> <span class="tk-k">BY</span> cpfPaciente, paciente;
+<span class="tk-c">-- Ana Silva aparece 2 vezes, com o telefone repetido nas duas</span></code></pre></div>
+
+  <h3>As três anomalias</h3>
+  <p><strong>Anomalia</strong> é um problema que acontece por causa de um desenho ruim da tabela.</p>
+  <ul>
+    <li><strong>Atualização:</strong> a Ana Silva está nas linhas 101 e 103. Se ela trocar de telefone, é preciso mudar as duas linhas. Mudou só uma? O banco fica com dois telefones para a mesma pessoa.</li>
+    <li><strong>Exclusão:</strong> o João Lima só aparece na consulta 102. Apagou essa consulta, sumiram também o nome, o CPF e o telefone dele. O mesmo acontece com a Maria Santos se a consulta 103 for apagada.</li>
+    <li><strong>Inserção:</strong> um médico novo foi contratado, mas ainda não atendeu ninguém. Não tem como cadastrar ele, porque toda linha precisa de um <code>idConsulta</code>.</li>
+  </ul>
+
+  <h3>Dependência funcional</h3>
+  <p>Dizer que <strong>A determina B</strong> (escrito <code>A → B</code>) quer dizer: sabendo A, eu sei qual é o B. As regras do hospital dizem:</p>
+  <ul>
+    <li><code>idConsulta → cpfPaciente, crmMedico, dataConsulta</code></li>
+    <li><code>cpfPaciente → paciente, telefone</code> (cada paciente tem um telefone)</li>
+    <li><code>crmMedico → medico, especialidade</code> (cada médico tem uma especialidade)</li>
+  </ul>
+
+  <h3>As formas normais, uma por uma</h3>
+  <div class="passos">
+    <div class="passo glass-s"><p class="t-overline cor-ciano">1FN</p><p>Cada célula guarda <strong>um valor só</strong>, sem listas como "9999-1111, 9777-0000". A ConsultaLegado já está na 1FN.</p></div>
+    <div class="passo glass-s"><p class="t-overline cor-rosa">2FN</p><p>Está na 1FN e nenhuma coluna depende só de <strong>um pedaço</strong> da chave. Isso só acontece com chave de duas colunas ou mais. Aqui a chave é só <code>idConsulta</code>, então já está na 2FN.</p></div>
+    <div class="passo glass-s"><p class="t-overline cor-ouro">3FN</p><p>Está na 2FN e nenhuma coluna depende de <strong>outra coluna que não é chave</strong>. Aqui falha: <code>telefone</code> depende de <code>cpfPaciente</code>, e <code>especialidade</code> depende de <code>crmMedico</code>. Isso se chama <strong>dependência transitiva</strong>.</p></div>
+  </div>
+  <p>A solução é separar cada assunto na sua tabela:</p>
+  <div class="tabela"><table>
+    <thead><tr><th>Tabela</th><th>Colunas</th><th>PK</th><th>FK</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Paciente</strong></td><td>cpfPaciente, paciente, telefone</td><td>cpfPaciente</td><td>nenhuma</td></tr>
+      <tr><td><strong>Medico</strong></td><td>crmMedico, medico, especialidade</td><td>crmMedico</td><td>nenhuma</td></tr>
+      <tr><td><strong>Consulta</strong></td><td>idConsulta, cpfPaciente, crmMedico, dataConsulta</td><td>idConsulta</td><td>cpfPaciente (Paciente) e crmMedico (Medico)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Fazendo na prática</h3>
+  <p>A prova não pede CREATE TABLE, mas fazer ajuda a entender. Os nomes começam com <code>N_</code> para não misturar com as tabelas do modelo.</p>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">CREATE</span> <span class="tk-k">TABLE</span> dbo.N_Paciente (
+    cpf      <span class="tk-k">VARCHAR</span>(<span class="tk-n">14</span>)  <span class="tk-k">PRIMARY</span> <span class="tk-k">KEY</span>,
+    nome     <span class="tk-k">VARCHAR</span>(<span class="tk-n">100</span>) <span class="tk-k">NOT</span> <span class="tk-k">NULL</span>,
+    telefone <span class="tk-k">VARCHAR</span>(<span class="tk-n">20</span>)
+);
+<span class="tk-k">INSERT</span> <span class="tk-k">INTO</span> dbo.N_Paciente (cpf, nome, telefone)
+<span class="tk-k">SELECT</span> <span class="tk-k">DISTINCT</span> cpfPaciente, paciente, telefone
+<span class="tk-k">FROM</span> dbo.ConsultaLegado;
+
+<span class="tk-k">CREATE</span> <span class="tk-k">TABLE</span> dbo.N_Medico (
+    crm           <span class="tk-k">VARCHAR</span>(<span class="tk-n">10</span>)  <span class="tk-k">PRIMARY</span> <span class="tk-k">KEY</span>,
+    nome          <span class="tk-k">VARCHAR</span>(<span class="tk-n">100</span>) <span class="tk-k">NOT</span> <span class="tk-k">NULL</span>,
+    especialidade <span class="tk-k">VARCHAR</span>(<span class="tk-n">50</span>)
+);
+<span class="tk-k">INSERT</span> <span class="tk-k">INTO</span> dbo.N_Medico (crm, nome, especialidade)
+<span class="tk-k">SELECT</span> <span class="tk-k">DISTINCT</span> crmMedico, medico, especialidade
+<span class="tk-k">FROM</span> dbo.ConsultaLegado;
+
+<span class="tk-k">CREATE</span> <span class="tk-k">TABLE</span> dbo.N_Consulta (
+    idConsulta   <span class="tk-k">INT</span>         <span class="tk-k">PRIMARY</span> <span class="tk-k">KEY</span>,
+    cpfPaciente  <span class="tk-k">VARCHAR</span>(<span class="tk-n">14</span>) <span class="tk-k">NOT</span> <span class="tk-k">NULL</span> <span class="tk-k">REFERENCES</span> dbo.N_Paciente(cpf),
+    crmMedico    <span class="tk-k">VARCHAR</span>(<span class="tk-n">10</span>) <span class="tk-k">NOT</span> <span class="tk-k">NULL</span> <span class="tk-k">REFERENCES</span> dbo.N_Medico(crm),
+    dataConsulta <span class="tk-k">DATE</span>        <span class="tk-k">NOT</span> <span class="tk-k">NULL</span>
+);
+<span class="tk-k">INSERT</span> <span class="tk-k">INTO</span> dbo.N_Consulta (idConsulta, cpfPaciente, crmMedico, dataConsulta)
+<span class="tk-k">SELECT</span> idConsulta, cpfPaciente, crmMedico, dataConsulta
+<span class="tk-k">FROM</span> dbo.ConsultaLegado;</code></pre></div>
+
+  <p>Agora a Ana Silva aparece <strong>uma vez só</strong> em <code>N_Paciente</code>. Trocar o telefone dela é um UPDATE numa linha. E, se quiser ver tudo junto como na planilha antiga, é só usar JOIN:</p>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">SELECT</span> c.idConsulta, p.nome <span class="tk-k">AS</span> paciente, p.telefone,
+       m.nome <span class="tk-k">AS</span> medico, m.especialidade, c.dataConsulta
+<span class="tk-k">FROM</span> dbo.N_Consulta c
+<span class="tk-k">JOIN</span> dbo.N_Paciente p <span class="tk-k">ON</span> p.cpf = c.cpfPaciente
+<span class="tk-k">JOIN</span> dbo.N_Medico   m <span class="tk-k">ON</span> m.crm = c.crmMedico;</code></pre></div>
+</section>
+
+<section class="cap glass" id="transacoes">
+  <div class="kx-eyebrow"><span class="num">04</span><span class="t-overline">transações</span></div>
+  <h2>Transações: tudo ou nada</h2>
+  <p>Uma <strong>transação</strong> é um grupo de comandos que o banco trata como uma coisa só. Ou todos dão certo e ficam gravados, ou nenhum fica. Pense num Pix: o dinheiro não pode sair da sua conta sem chegar na outra.</p>
+  <p>No hospital, registrar uma consulta tem dois passos: inserir a consulta e somar 1 no <code>qtdConsultas</code> do médico. Se só o primeiro der certo, o contador fica errado.</p>
+  <div class="tabela"><table>
+    <thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
+    <tbody>
+      <tr><td><code>BEGIN TRANSACTION</code></td><td>Começa o grupo. Daqui para frente, nada é definitivo.</td></tr>
+      <tr><td><code>COMMIT</code></td><td>Confirma tudo e grava de vez.</td></tr>
+      <tr><td><code>ROLLBACK</code></td><td>Desfaz tudo desde o BEGIN.</td></tr>
+      <tr><td><code>BEGIN TRY ... END TRY</code></td><td>Onde ficam os comandos que podem dar erro.</td></tr>
+      <tr><td><code>BEGIN CATCH ... END CATCH</code></td><td>Para onde o código pula quando dá erro no TRY.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Versão 1: TRY e CATCH</h3>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">BEGIN</span> <span class="tk-k">TRY</span>
+    <span class="tk-k">BEGIN</span> <span class="tk-k">TRANSACTION</span>;
+
+    <span class="tk-k">INSERT</span> <span class="tk-k">INTO</span> dbo.Consulta (idConsulta, idPaciente, idMedico, dataConsulta, status)
+    <span class="tk-k">VALUES</span> (<span class="tk-n">105</span>, <span class="tk-n">20</span>, <span class="tk-n">8</span>, <span class="tk-s">&#x27;2026-12-01&#x27;</span>, <span class="tk-s">&#x27;Realizada&#x27;</span>);
+
+    <span class="tk-k">UPDATE</span> dbo.Medico
+    <span class="tk-k">SET</span> qtdConsultas = qtdConsultas + <span class="tk-n">1</span>
+    <span class="tk-k">WHERE</span> idMedico = <span class="tk-n">8</span>
+      <span class="tk-k">AND</span> ativo = <span class="tk-n">1</span>;
+
+    <span class="tk-k">COMMIT</span>;
+    <span class="tk-k">PRINT</span> <span class="tk-s">&#x27;Consulta registrada com sucesso.&#x27;</span>;
+<span class="tk-k">END</span> <span class="tk-k">TRY</span>
+<span class="tk-k">BEGIN</span> <span class="tk-k">CATCH</span>
+    <span class="tk-k">ROLLBACK</span>;
+    <span class="tk-k">PRINT</span> <span class="tk-s">&#x27;Erro: &#x27;</span> + ERROR_MESSAGE();
+<span class="tk-k">END</span> <span class="tk-k">CATCH</span>;</code></pre></div>
+
+  <p>Rode duas vezes. Na primeira dá certo. Na segunda, o INSERT falha porque o id 105 já existe (chave primária repetida), o código pula para o CATCH e o ROLLBACK desfaz tudo.</p>
+
+  <h3>O furo: médico inativo não dá erro</h3>
+  <p>Se o médico estiver inativo (<code>ativo = 0</code>), o UPDATE não acha nenhuma linha. Só que <strong>não achar linha não é erro</strong>. O código segue, chega no COMMIT e a consulta fica gravada para um médico que não podia atender.</p>
+  <p>A solução usa duas coisas:</p>
+  <ul>
+    <li><code>@@ROWCOUNT</code>: guarda quantas linhas o <strong>último</strong> comando afetou.</li>
+    <li><code>THROW</code>: cria um erro de propósito. O erro leva o código para o CATCH.</li>
+  </ul>
+
+  <h3>Versão 2: com @@ROWCOUNT e THROW</h3>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">BEGIN</span> <span class="tk-k">TRY</span>
+    <span class="tk-k">BEGIN</span> <span class="tk-k">TRANSACTION</span>;
+
+    <span class="tk-k">INSERT</span> <span class="tk-k">INTO</span> dbo.Consulta (idConsulta, idPaciente, idMedico, dataConsulta, status)
+    <span class="tk-k">VALUES</span> (<span class="tk-n">106</span>, <span class="tk-n">21</span>, <span class="tk-n">9</span>, <span class="tk-s">&#x27;2026-12-01&#x27;</span>, <span class="tk-s">&#x27;Realizada&#x27;</span>);   <span class="tk-c">-- médico 9 está inativo</span>
+
+    <span class="tk-k">UPDATE</span> dbo.Medico
+    <span class="tk-k">SET</span> qtdConsultas = qtdConsultas + <span class="tk-n">1</span>
+    <span class="tk-k">WHERE</span> idMedico = <span class="tk-n">9</span>
+      <span class="tk-k">AND</span> ativo = <span class="tk-n">1</span>;
+
+    <span class="tk-k">IF</span> <span class="tk-n">@@ROWCOUNT</span> = <span class="tk-n">0</span>
+        <span class="tk-k">THROW</span> <span class="tk-n">50001</span>, <span class="tk-s">&#x27;Médico inativo. Consulta não pode ser registrada.&#x27;</span>, <span class="tk-n">1</span>;
+
+    <span class="tk-k">COMMIT</span>;
+    <span class="tk-k">PRINT</span> <span class="tk-s">&#x27;Consulta registrada com sucesso.&#x27;</span>;
+<span class="tk-k">END</span> <span class="tk-k">TRY</span>
+<span class="tk-k">BEGIN</span> <span class="tk-k">CATCH</span>
+    <span class="tk-k">IF</span> <span class="tk-n">@@TRANCOUNT</span> &gt; <span class="tk-n">0</span>
+        <span class="tk-k">ROLLBACK</span>;
+    <span class="tk-k">PRINT</span> <span class="tk-s">&#x27;Erro: &#x27;</span> + ERROR_MESSAGE();
+<span class="tk-k">END</span> <span class="tk-k">CATCH</span>;
+
+<span class="tk-c">-- Confira: não pode aparecer nenhuma linha</span>
+<span class="tk-k">SELECT</span> * <span class="tk-k">FROM</span> dbo.Consulta <span class="tk-k">WHERE</span> idConsulta = <span class="tk-n">106</span>;</code></pre></div>
+
+  <div class="alert alert--warning"><span class="ico">!</span><div><p class="ttl">Três cuidados</p><p>1) Leia o <code>@@ROWCOUNT</code> logo depois do UPDATE. Qualquer comando no meio, até um PRINT, troca o valor. 2) O comando antes do <code>THROW</code> precisa terminar com ponto e vírgula. 3) Números de erro criados por você começam em 50000.</p></div></div>
+  <p>O <code>@@TRANCOUNT</code> diz quantas transações estão abertas. Conferir antes do ROLLBACK evita outro erro caso a transação nem tenha começado.</p>
+
+  <h3>As propriedades ACID</h3>
+  <p>São as quatro garantias que uma transação dá. Cai muito em prova do tipo "a qual propriedade isso se refere?".</p>
+  <div class="tabela"><table>
+    <thead><tr><th>Letra</th><th>Nome</th><th>Quer dizer</th><th>No hospital</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A</strong></td><td>Atomicidade</td><td>Tudo ou nada.</td><td>Se o UPDATE falhar, a consulta inserida também é desfeita.</td></tr>
+      <tr><td><strong>C</strong></td><td>Consistência</td><td>O banco sai de um estado certo para outro estado certo, respeitando as regras.</td><td>O <code>qtdConsultas</code> nunca fica negativo, por causa do CHECK.</td></tr>
+      <tr><td><strong>I</strong></td><td>Isolamento</td><td>Uma transação não enxerga a outra pela metade.</td><td>Duas recepcionistas registrando ao mesmo tempo não atrapalham uma à outra.</td></tr>
+      <tr><td><strong>D</strong></td><td>Durabilidade</td><td>Depois do COMMIT, fica gravado de vez.</td><td>A consulta continua lá mesmo se o servidor reiniciar.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="cap glass" id="indices">
+  <div class="kx-eyebrow"><span class="num">05</span><span class="t-overline">desempenho</span></div>
+  <h2>Índices</h2>
+  <p>Um <strong>índice</strong> funciona como o índice remissivo no final de um livro. Em vez de ler página por página procurando uma palavra, você olha a lista em ordem e vai direto na página certa.</p>
+  <div class="duas">
+    <div class="mini glass-s"><p class="t-overline cor-ciano">Clusterizado</p><p>É a própria tabela guardada em ordem. Só pode ter <strong>um</strong> por tabela. Quando você cria uma PRIMARY KEY, o SQL Server cria um índice clusterizado nela. No <code>Paciente</code>, a ordem é pelo <code>idPaciente</code>.</p></div>
+    <div class="mini glass-s"><p class="t-overline cor-rosa">Não clusterizado</p><p>É uma lista separada, em ordem por outra coluna, que aponta para a linha na tabela. Pode ter <strong>vários</strong> por tabela.</p></div>
+  </div>
+
+  <h3>Vendo o problema</h3>
+  <p>No SSMS, ligue <strong>Incluir Plano de Execução Real</strong> (<kbd>Ctrl</kbd> + <kbd>M</kbd>) e rode:</p>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">SET</span> <span class="tk-k">STATISTICS</span> <span class="tk-k">IO</span> <span class="tk-k">ON</span>;   <span class="tk-c">-- mostra quantas páginas foram lidas, na aba Mensagens</span>
+
+<span class="tk-k">SELECT</span> nome, dataNascimento
+<span class="tk-k">FROM</span> dbo.Paciente
+<span class="tk-k">WHERE</span> cpf = <span class="tk-s">&#x27;123.456.789-00&#x27;</span>;</code></pre></div>
+
+  <p>No plano aparece <strong>Clustered Index Scan</strong>: o banco leu a tabela inteira, os 50 mil pacientes, para achar um. Na aba Mensagens, anote o número de <em>leituras lógicas</em>.</p>
+  <div class="duas">
+    <div class="mini glass-s"><p class="t-overline cor-ouro">Scan</p><p>Varre tudo, do começo ao fim. É lento quando a tabela é grande.</p></div>
+    <div class="mini glass-s"><p class="t-overline cor-verde">Seek</p><p>Vai direto no ponto certo do índice. É rápido.</p></div>
+  </div>
+
+  <h3>Criando o índice</h3>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">CREATE</span> <span class="tk-k">NONCLUSTERED</span> <span class="tk-k">INDEX</span> IX_Paciente_cpf
+<span class="tk-k">ON</span> dbo.Paciente (cpf);</code></pre></div>
+
+  <p>Rode o SELECT de novo. Agora o plano mostra <strong>Index Seek</strong> e as leituras caem muito. Mas aparece também um <strong>Key Lookup</strong>: o índice achou o CPF, só que <code>nome</code> e <code>dataNascimento</code> não estão nele, e o banco precisou voltar na tabela para buscar.</p>
+
+  <h3>INCLUDE: levando as colunas junto</h3>
+  <p>O <code>INCLUDE</code> guarda colunas extras dentro do índice. Elas não mudam a ordem, só vão junto. Assim a consulta é respondida <strong>só pelo índice</strong>, sem voltar na tabela. Esse tipo de índice se chama <strong>índice de cobertura</strong>.</p>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-c">-- Não dá para ter dois índices com o mesmo nome, então apagamos o antigo primeiro</span>
+<span class="tk-k">DROP</span> <span class="tk-k">INDEX</span> IX_Paciente_cpf <span class="tk-k">ON</span> dbo.Paciente;
+
+<span class="tk-k">CREATE</span> <span class="tk-k">NONCLUSTERED</span> <span class="tk-k">INDEX</span> IX_Paciente_cpf
+<span class="tk-k">ON</span> dbo.Paciente (cpf)
+<span class="tk-k">INCLUDE</span> (nome, dataNascimento);</code></pre></div>
+
+  <p>Rode o SELECT mais uma vez. O Key Lookup sumiu e sobrou só o Index Seek.</p>
+  <div class="alert alert--info"><span class="ico">i</span><div><p class="ttl">Coluna da chave ou do INCLUDE?</p><p>Vai na chave, dentro dos parênteses, a coluna que aparece no <strong>WHERE</strong>, porque é por ela que o banco procura. Vai no INCLUDE a coluna que só aparece no <strong>SELECT</strong>.</p></div></div>
+
+  <h3>Apagando o índice</h3>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">DROP</span> <span class="tk-k">INDEX</span> IX_Paciente_cpf <span class="tk-k">ON</span> dbo.Paciente;</code></pre></div>
+
+  <div class="alert alert--warning"><span class="ico">!</span><div><p class="ttl">Índice não é de graça</p><p>Cada índice ocupa espaço e precisa ser atualizado em todo INSERT, UPDATE e DELETE. Crie índice para as consultas que rodam muito, não para todas as colunas.</p></div></div>
+  <p class="obs">Extra: como não existem CPFs repetidos, daria para criar o índice como <code>UNIQUE</code>. Aí o próprio banco também impediria cadastrar um CPF duas vezes.</p>
+</section>
+
+<section class="cap glass" id="exercicios">
+  <div class="kx-eyebrow"><span class="num">06</span><span class="t-overline">pratique</span></div>
+  <h2>Exercícios</h2>
+  <p>Tente resolver no SSMS antes de olhar o gabarito. Se travar, volte no capítulo do assunto.</p>
+  <ol class="lista-ex">
+    <li><strong>Acesso.</strong> Crie o login <code>farmacia</code> com a senha <code>Farm@2026</code>, o usuário <code>farmacia</code> no HospitalDB, a role <code>rl_farmacia</code> com SELECT na tabela <code>Prontuario</code>, e coloque o usuário na role.</li>
+    <li><strong>Acesso.</strong> Com suas palavras, qual a diferença entre REVOKE e DENY?</li>
+    <li><strong>Acesso.</strong> A Paula está em duas roles. Uma tem <code>GRANT SELECT</code> na tabela Paciente e a outra tem <code>DENY SELECT</code> na mesma tabela. Ela consegue consultar os pacientes? Por quê?</li>
+    <li><strong>Acesso.</strong> Depois do DENY do capítulo 02, o hospital decidiu que o estagiário pode voltar a excluir prontuários pela role. Qual comando faz isso?</li>
+    <li><strong>Normalização.</strong> Na ConsultaLegado, qual dependência transitiva envolve a coluna <code>especialidade</code>?</li>
+    <li><strong>Normalização.</strong> Dê um exemplo de anomalia de inserção que envolva paciente.</li>
+    <li><strong>Normalização.</strong> Por que a ConsultaLegado já está na 2FN, mesmo tendo tanta repetição?</li>
+    <li><strong>Transações.</strong> A consulta 14 (médico 8) estava como <code>Realizada</code> e foi cancelada. Escreva uma transação que mude o status para <code>Cancelada</code> e tire 1 do <code>qtdConsultas</code> do médico 8. Se a consulta não for encontrada, deve dar ROLLBACK.</li>
+    <li><strong>Transações.</strong> Um colega colocou um <code>PRINT 'Atualizei';</code> entre o UPDATE e o <code>IF @@ROWCOUNT = 0</code>. O que acontece com o teste do médico inativo?</li>
+    <li><strong>ACID.</strong> Diga a propriedade: (a) "duas recepcionistas registram consultas ao mesmo tempo e uma não vê a transação pela metade da outra"; (b) "a transação não pode deixar o qtdConsultas negativo".</li>
+    <li><strong>Índices.</strong> A consulta <code>SELECT idConsulta, dataConsulta, status FROM dbo.Consulta WHERE idMedico = 8;</code> roda o dia todo. Crie o melhor índice para ela.</li>
+    <li><strong>Índices.</strong> Por que não é boa ideia criar um índice para cada coluna de todas as tabelas?</li>
+  </ol>
+</section>
+
+<section class="cap glass" id="gabarito">
+  <div class="kx-eyebrow"><span class="num">07</span><span class="t-overline">confira</span></div>
+  <h2>Gabarito</h2>
+  <p>Clique em cada número para abrir a resposta.</p>
+
+  <details class="gab glass-s"><summary>Resposta 1</summary>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">USE</span> master;
+<span class="tk-k">GO</span>
+<span class="tk-k">CREATE</span> <span class="tk-k">LOGIN</span> farmacia <span class="tk-k">WITH</span> <span class="tk-k">PASSWORD</span> = <span class="tk-s">&#x27;Farm@2026&#x27;</span>;
+<span class="tk-k">GO</span>
+<span class="tk-k">USE</span> HospitalDB;
+<span class="tk-k">GO</span>
+<span class="tk-k">CREATE</span> <span class="tk-k">USER</span> farmacia <span class="tk-k">FOR</span> <span class="tk-k">LOGIN</span> farmacia;
+<span class="tk-k">CREATE</span> <span class="tk-k">ROLE</span> rl_farmacia;
+<span class="tk-k">GRANT</span> <span class="tk-k">SELECT</span> <span class="tk-k">ON</span> dbo.Prontuario <span class="tk-k">TO</span> rl_farmacia;
+<span class="tk-k">ALTER</span> <span class="tk-k">ROLE</span> rl_farmacia <span class="tk-k">ADD</span> <span class="tk-k">MEMBER</span> farmacia;</code></pre></div>
+  </details>
+
+  <details class="gab glass-s"><summary>Resposta 2</summary>
+  <p>O REVOKE apaga uma permissão que foi dada antes (ou um DENY), e a pessoa fica sem nada marcado naquele caminho. Mas ela ainda pode ter a permissão por uma role. O DENY proíbe de forma explícita e ganha de qualquer GRANT, venha de onde vier.</p>
+  </details>
+
+  <details class="gab glass-s"><summary>Resposta 3</summary>
+  <p>Não consegue. Quando aparece um DENY em qualquer caminho, ele vence o GRANT.</p>
+  </details>
+
+  <details class="gab glass-s"><summary>Resposta 4</summary>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">REVOKE</span> <span class="tk-k">DELETE</span> <span class="tk-k">ON</span> dbo.Prontuario <span class="tk-k">FROM</span> estagiario;</code></pre></div>
+  <p>O REVOKE apaga o DENY. Como ele continua na <code>rl_enfermagem</code>, volta a conseguir excluir pela role.</p>
+  </details>
+
+  <details class="gab glass-s"><summary>Resposta 5</summary>
+  <p><code>idConsulta → crmMedico → especialidade</code>. A especialidade depende do CRM, que não é a chave da tabela.</p>
+  </details>
+
+  <details class="gab glass-s"><summary>Resposta 6</summary>
+  <p>Um paciente novo ligou para fazer o cadastro, mas ainda não marcou consulta. Não dá para guardar o nome, o CPF e o telefone dele, porque toda linha precisa de um <code>idConsulta</code>.</p>
+  </details>
+
+  <details class="gab glass-s"><summary>Resposta 7</summary>
+  <p>Porque a 2FN só fala de dependência de um <strong>pedaço</strong> da chave, e a chave aqui tem uma coluna só (<code>idConsulta</code>). Não existe pedaço. O problema dela é a dependência transitiva, que é assunto da 3FN.</p>
+  </details>
+
+  <details class="gab glass-s"><summary>Resposta 8</summary>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">BEGIN</span> <span class="tk-k">TRY</span>
+    <span class="tk-k">BEGIN</span> <span class="tk-k">TRANSACTION</span>;
+
+    <span class="tk-k">UPDATE</span> dbo.Consulta
+    <span class="tk-k">SET</span> status = <span class="tk-s">&#x27;Cancelada&#x27;</span>
+    <span class="tk-k">WHERE</span> idConsulta = <span class="tk-n">14</span>
+      <span class="tk-k">AND</span> status = <span class="tk-s">&#x27;Realizada&#x27;</span>;
+
+    <span class="tk-k">IF</span> <span class="tk-n">@@ROWCOUNT</span> = <span class="tk-n">0</span>
+        <span class="tk-k">THROW</span> <span class="tk-n">50002</span>, <span class="tk-s">&#x27;Consulta não encontrada ou já cancelada.&#x27;</span>, <span class="tk-n">1</span>;
+
+    <span class="tk-k">UPDATE</span> dbo.Medico
+    <span class="tk-k">SET</span> qtdConsultas = qtdConsultas - <span class="tk-n">1</span>
+    <span class="tk-k">WHERE</span> idMedico = <span class="tk-n">8</span>;
+
+    <span class="tk-k">COMMIT</span>;
+    <span class="tk-k">PRINT</span> <span class="tk-s">&#x27;Consulta cancelada.&#x27;</span>;
+<span class="tk-k">END</span> <span class="tk-k">TRY</span>
+<span class="tk-k">BEGIN</span> <span class="tk-k">CATCH</span>
+    <span class="tk-k">IF</span> <span class="tk-n">@@TRANCOUNT</span> &gt; <span class="tk-n">0</span>
+        <span class="tk-k">ROLLBACK</span>;
+    <span class="tk-k">PRINT</span> <span class="tk-s">&#x27;Erro: &#x27;</span> + ERROR_MESSAGE();
+<span class="tk-k">END</span> <span class="tk-k">CATCH</span>;</code></pre></div>
+  <p>Rode duas vezes. Na segunda, a consulta já está cancelada, o primeiro UPDATE afeta 0 linhas e o THROW leva para o ROLLBACK.</p>
+  </details>
+
+  <details class="gab glass-s"><summary>Resposta 9</summary>
+  <p>O <code>@@ROWCOUNT</code> passa a ser do PRINT, que vale 0. Então o THROW dispara <strong>sempre</strong>, até com médico ativo, e nenhuma consulta é registrada. Por isso o <code>@@ROWCOUNT</code> tem que vir logo depois do UPDATE.</p>
+  </details>
+
+  <details class="gab glass-s"><summary>Resposta 10</summary>
+  <p>(a) Isolamento. (b) Consistência.</p>
+  </details>
+
+  <details class="gab glass-s"><summary>Resposta 11</summary>
+
+<div class="codebox"><div class="codebox-head"><span>T-SQL · SSMS</span><button class="copiar" type="button">Copiar</button></div><pre><code><span class="tk-k">CREATE</span> <span class="tk-k">NONCLUSTERED</span> <span class="tk-k">INDEX</span> IX_Consulta_idMedico
+<span class="tk-k">ON</span> dbo.Consulta (idMedico)
+<span class="tk-k">INCLUDE</span> (dataConsulta, status);</code></pre></div>
+  <p><code>idMedico</code> vai na chave porque está no WHERE. <code>dataConsulta</code> e <code>status</code> vão no INCLUDE porque só aparecem no SELECT. O <code>idConsulta</code> não precisa entrar: como é a chave do índice clusterizado, ele já vem junto em todo índice não clusterizado.</p>
+  </details>
+
+  <details class="gab glass-s"><summary>Resposta 12</summary>
+  <p>Cada índice ocupa espaço em disco e precisa ser atualizado em todo INSERT, UPDATE e DELETE. Com muitos índices, as leituras ficam rápidas mas as gravações ficam lentas.</p>
+  </details>
+</section>
+
+</main>
+
+<footer class="kx-sig"><div><img class="kx-logo" src="data:image/webp;base64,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" width="40" height="40" alt=""><span><b>Kalixto — Professor • Programador • Gamer</b><small>Kalixto by Wallace Toledo · @dev.kalixto</small></span></div></footer>
+<script>
+document.querySelectorAll('.copiar').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.closest('.codebox').querySelector('pre').innerText;
+  function ok(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar';},1600);}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){});}
+});});
+</script>
+<style>
+.kx-theme{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:inline-flex;align-items:center;gap:8px;
+  font:600 14px/20px var(--f-heading,'Sora',system-ui,sans-serif);color:var(--text-primary,#fff);cursor:pointer;
+  background:var(--glass-fill,rgba(255,255,255,.06));border:1px solid var(--glass-stroke,rgba(255,255,255,.14));border-radius:999px;padding:10px 16px;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--glass-shadow-s,0 12px 32px rgba(0,0,0,.35))}
+.kx-theme:hover{box-shadow:0 0 32px rgba(123,46,255,.45)}
+.kx-theme:focus-visible{outline:2px solid var(--brand-tertiary,#00D9FF);outline-offset:3px}
+.kx-theme .ic{width:18px;height:18px;border-radius:50%;background:linear-gradient(90deg,#7B2EFF,#FF2DAA);flex:none}
+@media print{.kx-theme{display:none}}
+</style>
+<button class="kx-theme" id="kx-theme" type="button" aria-label="Alternar modo claro e escuro"><span class="ic" aria-hidden="true"></span><span id="kx-theme-t">Modo claro</span></button>
+<script>
+(function(){
+  var root=document.documentElement, b=document.getElementById('kx-theme'), t=document.getElementById('kx-theme-t');
+  function cur(){var a=root.getAttribute('data-theme');if(a)return a;return window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}
+  function paint(){t.textContent=cur()==='dark'?'Modo claro':'Modo escuro';}
+  b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('kx-theme',n);}catch(e){}paint();
+    if(document.querySelector('.mermaid'))location.reload();});
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change',paint);
+  paint();
+})();
+</script></body>
+</html>
